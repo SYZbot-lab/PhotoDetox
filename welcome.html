@@ -7,7 +7,7 @@
 :root{color-scheme:light;--paper:#f8f8f4;--ink:#1b1b20;--muted:#62625e;--line:#deded8;--lime:#bcfa48;--violet:#6741bd;--lilac:#eee6ff;--soft:#efefe9;--pill:100px}
 *{box-sizing:border-box}
 [hidden]{display:none!important}
-body{margin:0;color:var(--ink);background:var(--paper);font:400 15px/1.55 -apple-system,BlinkMacSystemFont,"PingFang SC","Helvetica Neue","Microsoft YaHei",sans-serif;font-variant-numeric:tabular-nums;-webkit-font-smoothing:antialiased}
+body{margin:0;color:var(--ink);background:var(--paper);font:400 15px/1.55 Inter,"Source Han Sans SC","思源黑体",-apple-system,BlinkMacSystemFont,"PingFang SC","Helvetica Neue","Microsoft YaHei",sans-serif;font-variant-numeric:tabular-nums;-webkit-font-smoothing:antialiased}
 button,a{color:inherit;font:inherit;font-weight:600;text-decoration:none;cursor:pointer;background:none;border:0;padding:0;touch-action:manipulation}
 button:focus-visible,a:focus-visible{outline:3px solid var(--violet);outline-offset:4px}
 button:disabled{cursor:default}svg{width:19px;height:19px;fill:none;stroke:currentColor;stroke-width:1.9;stroke-linecap:round;stroke-linejoin:round;vertical-align:middle;flex:none}
@@ -93,7 +93,8 @@ select{color:var(--ink);border:1px solid var(--line);border-radius:14px;font:inh
 <p>找出相似照片、连拍和截图，勾选想保留的照片。</p>
 <div class="risk">PhotoDetox 使用非官方接口自动访问 iCloud，可能违反服务条款，导致账户访问受限。</div>
 <button disabled id="begin" class="action">连接 iCloud <svg aria-hidden="true"><use href="#arrow"/></svg></button>
-<div class="hint"><svg aria-hidden="true"><use href="#shield"/></svg>在 Mac 上分析，扫描不会删除照片</div>
+<div class="hint"><svg aria-hidden="true"><use href="#shield"/></svg>本机分析，不向第三方上传照片</div>
+<small style="color:var(--muted);margin-top:12px;font-size:12px">by SYZbot-lab</small>
 </section>
 <section class="stage" id="login" hidden>
 <div class="stamp"><svg aria-hidden="true"><use href="#cloud"/></svg></div>
