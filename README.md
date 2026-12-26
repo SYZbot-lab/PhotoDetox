@@ -1,4 +1,4 @@
-![PhotoDetox · 在 Mac 上整理 iCloud 照片 · SYZbot-lab](media/photodetox.png)
+![PhotoDetox · 在 Mac 上整理 iCloud 照片 · SYZbot-lab](media/cover.png)
 
 在 Mac 上找出 iCloud 里的相似照片、连拍和截图。并排看一看，勾选想留下的。
 
@@ -6,7 +6,7 @@
 
 [下载源码](https://github.com/SYZbot-lab/PhotoDetox/archive/refs/heads/main.zip) · [使用方法](#开始使用) · [作者 SYZbot-lab](https://github.com/SYZbot-lab)
 
-![模拟选片动图。先手动勾选第一排右侧照片，再采纳本页推荐，手选会保留。](media/review.gif)
+![模拟选片动图。先手动勾选第一排右侧照片，再采纳本页推荐，手选会保留。](media/selection.gif)
 
 先手选，再点「一键采纳本页」。两组推荐都会勾上，你手选的那张也会留下。
 
