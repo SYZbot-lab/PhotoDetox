@@ -1,0 +1,246 @@
+<!doctype html>
+<html lang="zh-CN"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="referrer" content="no-referrer">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; img-src 'self'; connect-src 'self'; style-src 'unsafe-inline'; script-src 'nonce-__NONCE__'; base-uri 'none'; form-action 'none'">
+<title>PhotoDetox · 连接相册</title><style>
+:root{color-scheme:light;--paper:#f8f8f4;--ink:#1b1b20;--muted:#62625e;--line:#deded8;--lime:#bcfa48;--violet:#6741bd;--lilac:#eee6ff;--soft:#efefe9;--pill:100px}
+*{box-sizing:border-box}
+[hidden]{display:none!important}
+body{margin:0;color:var(--ink);background:var(--paper);font:400 15px/1.55 -apple-system,BlinkMacSystemFont,"PingFang SC","Helvetica Neue","Microsoft YaHei",sans-serif;font-variant-numeric:tabular-nums;-webkit-font-smoothing:antialiased}
+button,a{color:inherit;font:inherit;font-weight:600;text-decoration:none;cursor:pointer;background:none;border:0;padding:0;touch-action:manipulation}
+button:focus-visible,a:focus-visible{outline:3px solid var(--violet);outline-offset:4px}
+button:disabled{cursor:default}svg{width:19px;height:19px;fill:none;stroke:currentColor;stroke-width:1.9;stroke-linecap:round;stroke-linejoin:round;vertical-align:middle;flex:none}
+button,a,.row,.logo,.mark,header,nav,.modes,.foot,.traffic,.windowbar,.stack,.stage,.folder,.file,.box,.hint,.action,.shelf,.cloud,.chip,.finish,.pair{display:flex;align-items:center}
+button,a,.row,.mark,.windowbar,.stack,.stage,.box,.hint,.action,.shelf,.cloud,.chip,.finish{justify-content:center}
+button,a{transition:background .18s,transform .2s;gap:7px}
+button:active,a:active{transform:scale(.985)}
+h1,h2,p{margin:0}h1{font-size:clamp(25px,3.3vw,32px);letter-spacing:-.045em;line-height:1.28;font-weight:730}
+p{color:var(--muted);text-wrap:pretty}
+header{width:min(92%,1160px);margin:auto;padding:24px 0 18px;justify-content:space-between;gap:16px}
+.logo{gap:10px;letter-spacing:-.045em;font-size:25px;font-weight:800;line-height:1.25}
+.mark{width:34px;height:34px;border-radius:11px;background:var(--lime);transform:rotate(-8deg)}
+#back:hover{background:var(--soft)}#back svg{width:16px;height:16px}
+.stage{min-height:426px;flex-direction:column;text-align:center;padding:34px 32px 30px;position:relative}
+.stage>p{margin-top:10px;font-size:15px}
+.stage.enter>*{animation:in .32s both cubic-bezier(.2,.7,.25,1)}
+@keyframes in{from{opacity:.3;transform:translateY(6px)}to{opacity:1;transform:none}}
+.action{min-width:228px;min-height:50px;padding:12px 28px;gap:12px;border-radius:var(--pill);background:var(--lime);color:var(--ink);font-size:17px;font-weight:650;margin-top:26px}
+.action:hover{background:#ace738;transform:translateY(-2px)}
+.action svg{stroke-width:2.1}
+.hint{color:var(--muted);font-size:13px;gap:5px;margin-top:14px}
+.hint svg{width:15px;height:15px}
+.stack{width:280px;position:relative;height:139px;margin-bottom:18px}
+.stack img{position:absolute;width:128px;aspect-ratio:4/3;object-fit:cover;border-radius:17px;border:5px solid white;box-shadow:0 9px 22px -6px #3b255a4a}
+.stack img:first-child{transform:translate(-61px,3px) rotate(-15deg)}
+.stack img:nth-child(2){transform:translate(61px,3px) rotate(15deg)}
+.stack img:nth-child(3){width:153px;transform:translateY(-10px) rotate(-3deg)}
+.cloud{position:absolute;bottom:2px;background:var(--lime);color:var(--ink);width:45px;height:45px;border-radius:50%;box-shadow:0 0 0 4px white}
+.cloud svg{width:25px;height:25px}
+.stamp{margin:0 0 16px;display:grid;place-items:center;width:64px;height:64px;border-radius:20px;color:#51318d;background:var(--lilac)}
+.stamp svg{width:32px;height:32px;stroke-width:1.65}
+.scan{width:min(100%,454px);margin-top:26px;border-radius:18px;background:var(--ink);color:white;text-align:left;padding:18px 22px 20px;font-weight:500}
+.scan strong{color:var(--lime);font-size:24px;margin-inline:5px}
+.track{height:12px;border-radius:20px;background:#494950;margin-top:12px;overflow:hidden}
+#bar{height:100%;border-radius:inherit;background:var(--lime);width:0}
+.shelf{isolation:isolate;gap:8px;margin:0 0 30px;position:relative;width:min(100%,452px)}
+.shelf img{width:calc((100% - 32px)/5);aspect-ratio:1/1.09;object-fit:cover;border-radius:13px}
+
+.chip{font-size:12px;letter-spacing:0;font-weight:600;color:#4c317a;background:var(--lilac);padding:6px 10px;border-radius:var(--pill);white-space:nowrap}
+.shelf:before{position:absolute;content:"";height:124%;width:4px;background:#98ee2a;border-radius:5px;top:-12%;left:var(--sweep,0%);box-shadow:0 0 0 2px #fff,0 0 16px #bcfa48}
+header{margin:0 auto}body{min-height:100svh;display:flex;flex-direction:column}
+main{width:min(94%,598px);margin:auto;padding:24px 0 9vh}
+.stage{background:white;border:1px solid #e7e7df;box-shadow:0 20px 64px -30px #24233730;border-radius:30px;padding:46px 32px}
+.stage p{max-width:410px}
+#exit,.minor{padding:9px 13px;color:var(--muted);font-size:14px}
+#exit:hover,.minor:hover{color:var(--ink);background:var(--soft);border-radius:22px}
+.minor{margin-top:8px}
+.field{display:grid;gap:6px;width:min(100%,360px);font-size:14px;font-weight:600;text-align:left;margin-top:16px}
+input{border-radius:14px;border:1px solid var(--line);font:inherit;font-size:16px;font-weight:400;padding:13px 16px;background:var(--paper);color:var(--ink);width:100%;min-width:0}
+input:focus{outline:3px solid var(--lilac);border-color:var(--violet)}
+#otp{text-align:center;letter-spacing:.44em;font-size:26px;font-weight:650}
+#otp::placeholder{color:#c7c5cc}
+.risk{margin-top:22px;padding:12px 16px;background:#fff4e2;color:#78451a;font-size:14px;line-height:1.65;border-radius:14px;max-width:398px;text-align:left}
+#connect .action{margin-top:22px}
+#bar{width:37%;animation:sweep 1.9s infinite alternate ease-in-out}
+.shelf:before{animation:line 2.4s infinite alternate ease-in-out}
+@keyframes sweep{to{transform:translateX(170%)}}
+@keyframes line{to{left:99%}}
+.wait{width:48px;height:48px;border-radius:50%;border:6px solid var(--lilac);border-top-color:var(--violet);animation:spin 1s linear infinite;margin-bottom:24px}
+@keyframes spin{to{transform:rotate(360deg)}}
+#alert{color:#ac271c;margin:12px auto;text-align:center}
+@media(max-width:550px){.stage{padding:28px 17px}.logo{font-size:21px}.stack{max-width:100%}.stack img{width:108px}.stack img:nth-child(3){width:132px}main{padding:12px 0 42px}.chip{display:none}}
+@media(prefers-reduced-motion:reduce){*,*:before{animation:none!important}}
+.dates{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px;width:min(100%,360px)}
+.dates input{padding:12px 7px;font-size:14px}
+@media(max-width:390px){.dates{grid-template-columns:1fr;gap:0}}
+select{color:var(--ink);border:1px solid var(--line);border-radius:14px;font:inherit;background:var(--paper);padding:12px}
+</style></head>
+<body>
+<svg width="0" height="0" style="position:absolute;width:0;height:0" aria-hidden="true"><defs>
+ <symbol id="arrow" viewBox="0 0 24 24"><path d="M4 12h16m-7-7 7 7-7 7"/></symbol>
+ <symbol id="shield" viewBox="0 0 24 24"><path d="M12 3 4 6v6q1 6 8 10 7-4 8-10V6zM8 12l3 3 5-6"/></symbol>
+ <symbol id="cloud" viewBox="0 0 24 24"><path d="M6 19a5 5 0 0 1-1-9.9 7 7 0 0 1 13.6.8A4.6 4.6 0 0 1 18 19Z"/></symbol>
+ <symbol id="file" viewBox="0 0 24 24"><path d="M5 2h9l5 5v15H5zM14 2v6h5M9 13h6m-6 4h5"/></symbol>
+</defs></svg>
+<header>
+  <div class="logo"><span class="mark"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="6" y="3" width="15" height="15" rx="3"/><path d="m6 14 4-4 4 4 2-2 5 5M3 7v12a2 2 0 0 0 2 2h12"/><circle cx="16.5" cy="7.5" r="1.2"/></svg></span>PhotoDetox<span class="chip">本机运行</span></div>
+<button id="exit">退出</button></header><main>
+<section class="stage" id="connect">
+        <div class="stack" aria-hidden="true"><img src="art/P00001.jpg" alt=""><img src="art/P00004.jpg" alt=""><img src="art/P00007.jpg" alt=""><span class="cloud"><svg><use href="#cloud"/></svg></span></div>
+<h1>整理你的 iCloud 照片</h1>
+
+<p>找出相似照片、连拍和截图，勾选想保留的照片。</p>
+<div class="risk">PhotoDetox 使用非官方接口自动访问 iCloud，可能违反服务条款，导致账户访问受限。</div>
+<button disabled id="begin" class="action">连接 iCloud <svg aria-hidden="true"><use href="#arrow"/></svg></button>
+<div class="hint"><svg aria-hidden="true"><use href="#shield"/></svg>在 Mac 上分析，扫描不会删除照片</div>
+</section>
+<section class="stage" id="login" hidden>
+<div class="stamp"><svg aria-hidden="true"><use href="#cloud"/></svg></div>
+<h1>连接你的相册</h1>
+<p>本机的 pyicloud 会处理你的登录信息。<br>这是 PhotoDetox 的页面，未经 Apple 授权。</p>
+<label class="field">Apple 账户<input id="account" placeholder="邮箱或手机号" required spellcheck="false" autocomplete="off" autocapitalize="none" maxlength="320"></label>
+<label class="field">密码<input id="password" type="password" required autocomplete="off" maxlength="512"></label>
+<label class="field">扫描范围（按拍摄日期）<select id="scope">
+<option value="all">全部照片</option><option value="1m">最近 1 个月</option><option value="3m">最近 3 个月</option>
+<option value="6m">最近 6 个月</option><option value="1y">最近 1 年</option>
+<option value="custom">自定义日期</option></select></label>
+<div class="dates" id="dates" hidden>
+<label class="field">开始日期<input type="date" id="start" required></label>
+<label class="field">结束日期<input type="date" id="end" required></label>
+</div>
+<button class="action" id="signin">登录并扫描 <svg aria-hidden="true"><use href="#arrow"/></svg></button>
+<button id="back" class="minor">返回</button>
+</section>
+<section class="stage" id="region" hidden>
+<h1>你的 Apple 账户在哪个地区？</h1><p>未能自动识别，请按账户设置选择。</p>
+<button class="action" id="cn">中国大陆</button><button class="minor" id="global">其他地区</button>
+</section>
+<section class="stage" id="verify" hidden>
+<h1>双重认证</h1><p>请查看受信任设备或短信，输入本次验证码。</p>
+<label class="field">Apple 验证码<input id="otp" type="password" placeholder="••••••" required pattern="[0-9]{6}" inputmode="numeric" maxlength="6" autocomplete="off"></label>
+<button class="action" id="validate">验证并继续</button>
+</section>
+<section class="stage" id="working" hidden><div class="wait"></div><h1>正在连接 iCloud…</h1></section>
+<section class="stage" id="scan" hidden>
+        <div class="shelf" aria-hidden="true"><img src="art/P00008.jpg" alt=""><img src="art/P00007.jpg" alt=""><img src="art/P00005.jpg" alt=""><img src="art/P00004.jpg" alt=""><img src="art/P00003.jpg" alt=""></div><h1 id="phase">正在扫描 iCloud 照片</h1>
+<div class="scan"><span id="verb">已读取</span> <strong id="count">0</strong> 张照片<div class="track"><div id="bar"></div></div></div>
+<p id="hint">仅扫描已同步到 iCloud 的照片。请保持页面打开。</p></section>
+<section class="stage" id="range" hidden><h1 id="rangeTitle">没有匹配的照片</h1>
+<p id="rangeHint"></p><p id="rescanNote"></p><button class="action" id="rescan">按所选范围重新扫描</button></section>
+<section class="stage" id="error" hidden><h1>暂时无法继续</h1><p id="message"></p><button id="retry" class="action">重新登录</button></section>
+<section class="stage" id="exitPage" hidden><h1>已退出</h1><p>可以关闭这个页面了。</p></section>
+<section class="stage" id="offline" hidden><h1>本机连接已中断</h1><p>请重新启动 PhotoDetox。</p></section>
+<p role="alert" id="alert"></p></main>
+<script nonce="__NONCE__">
+const el=id=>document.getElementById(id);
+let ticket='',screen='connect',sending=false,closed=false,previous='',timer,epoch=0;
+function clear(){for(const id of ['account','password','otp'])el(id).value=''}
+function show(id){
+  if(screen===id)return;
+  el('alert').textContent='';
+  for(const stage of document.querySelectorAll('.stage'))stage.hidden=stage.id!==id;
+  screen=id;
+  if(id==='login')el('account').focus();
+  if(id==='verify')el('otp').focus()
+}
+async function call(body){
+  const response=await fetch(body?'./respond':'./flow',{method:body?'POST':'GET',headers:{'X-PhotoDetox':'__KEY__','Content-Type':'application/json'},body:body?JSON.stringify(body):undefined,credentials:'omit',cache:'no-store',redirect:'error',signal:AbortSignal.timeout(10000)});
+  if(!response.ok)throw Error();
+  return response.json()
+}
+function lost(){closed=true;clear();show('offline');el('exit').hidden=true}
+async function poll(){
+  const n=epoch;
+  try{
+    const f=await call();
+    if(closed||n!==epoch)return;
+    ticket=f.ticket||'';
+    if(f.step==='ready'||f.version>0){closed=true;clear();location.replace('./');return}
+    if(f.step==='range'||f.step==='login'){
+      const button=el(f.step==='range'?'rescan':'signin');
+      if(button.parentNode!==el('dates').parentNode)
+        button.before(el('scope').parentNode,el('dates'));
+    }
+    if(f.step==='range'){
+      if(previous!=='range'){
+        el('scope').value=f.selection.scope;
+        if(f.selection.scope==='custom'){
+          el('start').value=f.selection.start;el('end').value=f.selection.end;
+        }
+        setDates()
+      }
+      show('range');
+      el('rangeTitle').textContent=f.empty?'没有匹配的照片':'扫描已暂停';
+      el('rangeHint').textContent=f.message;
+      el('rescanNote').textContent=f.partial?'无需重新登录。重新扫描后需重新选片。':'已保留登录，可直接重试或换个范围。';
+      el('rescan').disabled=f.wait>0;
+      el('rescan').textContent=f.wait>0?f.wait+' 秒后可重试':'重新扫描';
+    }else if(f.step==='login'){
+      el('begin').disabled=false;
+      if(previous!=='login'&&previous!=='starting'&&previous)show('login')
+    }else if(['scan','group','quality','report'].includes(f.step)){
+      show('scan');
+      el('phase').textContent={scan:'正在扫描 iCloud 照片',group:'正在整理相似照片和截图',quality:'正在比较相似照片的画质',report:'正在生成选片页'}[f.step];
+      const quality=f.step==='quality',format=n=>n.toLocaleString('en-US');
+      el('verb').textContent=quality?'已评估':'已读取';
+      el('count').textContent=quality?format(f.completed)+' / '+format(f.total):format(f.count);
+      el('bar').style.cssText=quality?'animation:none;width:'+100*f.completed/f.total+'%':'';
+      el('hint').textContent=f.step==='scan'?(f.recent?'拍摄日期 · '+f.recent:'仅扫描已同步到 iCloud 的照片。请保持页面打开。'):'完成后会自动打开选片页。';
+      if(f.skipped)el('hint').textContent='另有 '+f.skipped.toLocaleString('en-US')+' 张预览无法读取，已跳过。'
+    }else if(f.step==='error'){
+      show('error');el('message').textContent=f.message;el('retry').hidden=f.message.includes('已限制请求频率')
+    }else if(f.step==='exit'){show('exitPage');closed=true;return}
+    else if(f.step!=='starting')show(f.step);
+    previous=f.step;timer=setTimeout(poll,screen==='login'||screen==='connect'?2500:650)
+  }catch{if(n===epoch&&!closed)lost()}
+}
+async function send(body){
+  if(sending||closed)return;
+  const cancel=body.action==='cancel';
+  sending=true;epoch++;clearTimeout(timer);clear();
+  if(!cancel)show('working');
+  try{
+    await call({...body,ticket});
+    if(cancel){closed=true;show('exitPage');el('exit').hidden=true;return}
+    previous='working';poll()
+  }catch{lost()}finally{sending=false}
+}
+el('begin').onclick=()=>show('login');
+el('back').onclick=()=>{clear();show('connect')};
+function setDates(){
+  const now=new Date();
+  const today=new Date(now.getTime()-now.getTimezoneOffset()*60000).toISOString().slice(0,10);
+  el('dates').hidden=el('scope').value!=='custom';
+  el('start').max=el('end').max=today;
+  if(!el('end').value)el('end').value=today;
+}
+el('scope').onchange=setDates;
+setDates();
+el('start').oninput=el('end').oninput=()=>el('end').setCustomValidity('');
+el('signin').onclick=()=>{
+  if(!el('account').value.trim()){el('account').focus();return}
+  if(!el('password').reportValidity())return;
+  submitRange(true)
+};
+el('rescan').onclick=()=>submitRange(false);
+function submitRange(login){
+  const range={scope:el('scope').value};
+  if(range.scope==='custom'){
+    const a=el('start'),b=el('end');
+    b.setCustomValidity(b.value&&a.value>b.value?'结束日期不能早于开始日期':'');
+    if(!a.reportValidity()||!b.reportValidity())return;
+    range.start=a.value;range.end=b.value;
+  }
+  send(login?{...range,account:el('account').value.trim(),password:el('password').value}:range)
+};
+el('account').onkeydown=e=>{if(e.key==='Enter')el('password').focus()};
+el('password').onkeydown=e=>{if(e.key==='Enter')el('signin').click()};
+el('validate').onclick=()=>{if(el('otp').reportValidity())send({code:el('otp').value})};
+el('otp').onkeydown=e=>{if(e.key==='Enter')el('validate').click()};
+for(const region of ['cn','global'])el(region).onclick=()=>send({region});
+el('retry').onclick=()=>send({action:'retry'});
+el('exit').onclick=()=>send({action:'cancel'});
+window.addEventListener('pagehide',clear);
+poll()
+</script></body></html>

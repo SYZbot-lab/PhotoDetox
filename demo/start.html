@@ -1,0 +1,308 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="referrer" content="no-referrer">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; img-src 'self' file:; script-src 'nonce-UERfTG9jYWxEZW1v'; style-src 'unsafe-inline'; connect-src 'none'; base-uri 'none'; form-action 'none'; object-src 'none'; frame-src 'none'">
+<title>PhotoDetox · 启动预演</title>
+<style>
+:root{color-scheme:light;--paper:#f8f8f4;--ink:#1b1b20;--muted:#62625e;--line:#deded8;--lime:#bcfa48;--violet:#6741bd;--lilac:#eee6ff;--soft:#efefe9;--pill:100px}
+*{box-sizing:border-box}
+[hidden]{display:none!important}
+body{margin:0;color:var(--ink);background:var(--paper);font:400 15px/1.55 -apple-system,BlinkMacSystemFont,"PingFang SC","Helvetica Neue","Microsoft YaHei",sans-serif;font-variant-numeric:tabular-nums;-webkit-font-smoothing:antialiased}
+button,a{color:inherit;font:inherit;font-weight:600;text-decoration:none;cursor:pointer;background:none;border:0;padding:0;touch-action:manipulation}
+button:focus-visible,a:focus-visible{outline:3px solid var(--violet);outline-offset:4px}
+button:disabled{cursor:default}svg{width:19px;height:19px;fill:none;stroke:currentColor;stroke-width:1.9;stroke-linecap:round;stroke-linejoin:round;vertical-align:middle;flex:none}
+button,a,.row,.logo,.mark,header,nav,.modes,.foot,.traffic,.windowbar,.stack,.stage,.folder,.file,.box,.hint,.action,.shelf,.cloud,.chip,.finish,.pair{display:flex;align-items:center}
+button,a,.row,.mark,.windowbar,.stack,.stage,.box,.hint,.action,.shelf,.cloud,.chip,.finish{justify-content:center}
+button,a{transition:background .18s,transform .2s;gap:7px}
+button:active,a:active{transform:scale(.985)}
+h1,h2,p{margin:0}h1{font-size:clamp(25px,3.3vw,32px);letter-spacing:-.045em;line-height:1.28;font-weight:730}
+p{color:var(--muted);text-wrap:pretty}
+header{width:min(92%,1160px);margin:auto;padding:24px 0 18px;justify-content:space-between;gap:16px}
+.logo{gap:10px;letter-spacing:-.045em;font-size:25px;font-weight:800;line-height:1.25}
+.mark{width:34px;height:34px;border-radius:11px;background:var(--lime);transform:rotate(-8deg)}
+.chip{font-size:12px;letter-spacing:0;font-weight:600;color:#4c317a;background:var(--lilac);padding:6px 10px;border-radius:var(--pill);white-space:nowrap}
+.modes{padding:4px;gap:2px;border-radius:var(--pill);background:#eaeae5}
+.modes button,#play{padding:8px 17px;font-size:14px;border-radius:var(--pill);white-space:nowrap;color:var(--muted);min-height:38px}
+.modes button[aria-pressed=true]{background:var(--ink);color:#fff}
+.modes button[aria-pressed=false]:hover,#play:hover{background:#deded8}
+#play{border:1px solid var(--line);background:white;color:var(--ink);min-width:116px}
+#play svg{width:15px;height:15px;fill:currentColor;stroke:none}
+.controls{gap:12px}
+main{min-height:calc(100vh - 90px);min-height:calc(100dvh - 90px);display:flex;flex-direction:column;align-items:center;justify-content:center;padding:20px 0 clamp(24px,6vh,70px);gap:28px}
+.frame{background:white;width:min(92%,740px);border-radius:24px;border:1px solid var(--line);overflow:hidden;box-shadow:0 24px 62px -25px #2223312a,0 4px 14px -8px #22233123}
+.windowbar{height:48px;position:relative;font-size:13px;font-weight:600;color:var(--muted);background:#fdfdfb;border-bottom:1px solid #ebebe7}
+.traffic{gap:8px;position:absolute;left:20px}
+.traffic i{width:11px;height:11px;border-radius:50%;background:#ff645d}.traffic i+ i{background:#ffbf44}.traffic i:last-child{background:#30c855}
+#back{position:absolute;right:16px;padding:6px;font-size:13px;gap:1px;border-radius:8px;color:var(--muted)}
+#back:hover{background:var(--soft)}#back svg{width:16px;height:16px}
+.stage{min-height:426px;flex-direction:column;text-align:center;padding:34px 32px 30px;position:relative}
+.stage>p{margin-top:10px;font-size:15px}
+.stage.enter>*{animation:in .32s both cubic-bezier(.2,.7,.25,1)}
+@keyframes in{from{opacity:.3;transform:translateY(6px)}to{opacity:1;transform:none}}
+.action{min-width:228px;min-height:50px;padding:12px 28px;gap:12px;border-radius:var(--pill);background:var(--lime);color:var(--ink);font-size:17px;font-weight:650;margin-top:26px}
+.action:hover{background:#ace738;transform:translateY(-2px)}
+.action svg{stroke-width:2.1}
+.hint{color:var(--muted);font-size:13px;gap:5px;margin-top:14px}
+.hint svg{width:15px;height:15px}
+.stack{width:280px;position:relative;height:139px;margin-bottom:18px}
+.stack img{position:absolute;width:128px;aspect-ratio:4/3;object-fit:cover;border-radius:17px;border:5px solid white;box-shadow:0 9px 22px -6px #3b255a4a}
+.stack img:first-child{transform:translate(-61px,3px) rotate(-15deg)}
+.stack img:nth-child(2){transform:translate(61px,3px) rotate(15deg)}
+.stack img:nth-child(3){width:153px;transform:translateY(-10px) rotate(-3deg)}
+.cloud{position:absolute;bottom:2px;background:var(--lime);color:var(--ink);width:45px;height:45px;border-radius:50%;box-shadow:0 0 0 4px white}
+.cloud svg{width:25px;height:25px}
+.stamp{margin:0 0 16px;display:grid;place-items:center;width:64px;height:64px;border-radius:20px;color:#51318d;background:var(--lilac)}
+.stamp svg{width:32px;height:32px;stroke-width:1.65}
+.box{margin-top:22px;border:1px solid var(--line);border-radius:16px;width:min(100%,372px);padding:0 18px;flex-direction:column;text-align:left}
+.pair{width:100%;justify-content:space-between;gap:8px;line-height:1.45;padding:13px 0;font-size:15px}
+.pair span{color:var(--muted);font-size:14px}.pair b{font-weight:600}.pair+.pair{border-top:1px solid #ebebe6}
+.mask{letter-spacing:.17em}
+.code{display:flex;gap:7px;margin:28px 0 6px}
+.code span{display:grid;place-items:center;width:43px;height:54px;border-radius:12px;background:#f6f6f3;border:1px solid var(--line);font-size:28px}
+.code span:nth-child(3){margin-right:8px}
+.folder{width:min(100%,552px);flex-direction:column;border:1px solid var(--line);border-radius:15px;padding:7px;margin-top:21px}
+.file{justify-content:flex-start;width:100%;border-radius:9px;font-size:15px;gap:12px;padding:8px 14px;min-height:40px;text-align:left}
+.file small{margin-left:auto;font-size:13px;color:var(--muted)}
+.file .shell{display:grid;place-items:center;background:var(--ink);color:var(--lime);width:24px;height:21px;font-family:Menlo,monospace;font-size:12px;border-radius:5px}
+.file svg{width:22px;height:22px;color:#757575;stroke-width:1.6}
+.file:first-child svg{fill:#a1d4ff;stroke:#6eb7f6}
+.file.selected{background:var(--lilac);color:#40256d}
+.file.selected small{color:#593891}.file.selected:hover{background:#ded0ff}
+#folder .action{margin-top:20px}
+#folder{padding-block:24px}
+.scan{width:min(100%,454px);margin-top:26px;border-radius:18px;background:var(--ink);color:white;text-align:left;padding:18px 22px 20px;font-weight:500}
+.scan strong{color:var(--lime);font-size:24px;margin-inline:5px}
+.track{height:12px;border-radius:20px;background:#494950;margin-top:12px;overflow:hidden}
+#bar{height:100%;border-radius:inherit;background:var(--lime);width:0}
+.shelf{isolation:isolate;gap:8px;margin:0 0 30px;position:relative;width:min(100%,452px)}
+.shelf img{width:calc((100% - 32px)/5);aspect-ratio:1/1.09;object-fit:cover;border-radius:13px}
+.shelf:before{position:absolute;content:"";height:124%;width:4px;background:#98ee2a;border-radius:5px;top:-12%;left:var(--sweep,0%);box-shadow:0 0 0 2px #fff,0 0 16px #bcfa48}
+.finish{width:74px;height:74px;margin-bottom:21px;background:var(--lime);border-radius:50%}
+.finish svg{width:38px;height:38px;stroke-width:2.2}
+#result h1 strong{color:var(--violet);font-size:1.15em}
+#term{padding:0;justify-content:space-between;text-align:left;align-items:stretch}
+.console{background:#1e1e23;color:#f3f3ee;font:14px/1.85 Menlo,Monaco,monospace;white-space:pre-wrap;overflow-wrap:anywhere;min-height:310px;flex:1;padding:26px 30px}
+.console .note{color:#adadb6}.console .entry{color:var(--lime)}
+.cursor{display:inline-block;background:#efefea;width:8px;height:16px;vertical-align:middle;margin-left:2px}
+.foot{padding:20px 26px;gap:18px;justify-content:space-between}
+.foot p{font-size:14px}.foot .action{margin:0;min-width:145px;flex-shrink:0;font-size:15px;min-height:44px;padding:10px 19px}
+nav{width:min(92%,662px);gap:6px;justify-content:space-between}
+nav button{display:flex;flex-direction:column;gap:6px;min-width:60px;color:var(--muted);font-size:13px;font-weight:500}
+nav b{display:grid;place-items:center;font-size:13px;width:30px;height:30px;border:1px solid var(--line);background:white;color:var(--muted);border-radius:50%;font-weight:600}
+nav button[aria-current=step]{color:var(--ink);font-weight:700}
+nav button[aria-current=step] b{background:var(--ink);color:var(--lime);border-color:var(--ink)}
+nav button:hover b{box-shadow:0 0 0 3px #ded0ff}
+nav button.past b{background:var(--lime);border-color:var(--lime);color:var(--ink)}
+nav i{height:1px;background:var(--line);flex:1;transform:translateY(-13px)}
+@media(max-width:680px){
+ header{padding:16px 0 8px;gap:12px;flex-wrap:wrap}
+ .logo{font-size:21px}.mark{width:30px;height:30px}.controls{gap:6px}
+ .modes button,#play{padding:7px 12px;font-size:13px;min-height:34px}
+ #play{min-width:100px}
+ main{min-height:0;gap:22px;padding:14px 0 30px}
+ .frame{border-radius:19px}
+ .stage{padding:26px 18px;min-height:394px}
+ .stage>p,.pair,.pair span,.file{font-size:14px}
+ .file{padding:9px;gap:8px}.file small{font-size:12px}
+ .hint{font-size:12px}
+ .foot{flex-direction:column;gap:8px;padding:15px}
+ .console{font-size:12px;padding:20px;min-height:276px}
+ .traffic{left:14px;gap:5px}.traffic i{width:9px;height:9px}
+ #back{right:6px}.code{gap:5px}.code span{width:34px;height:46px}
+ .action{min-width:208px;font-size:16px}
+ .shelf{gap:5px}.shelf img{width:calc((100% - 20px)/5)}
+ nav{gap:2px}nav button{min-width:39px;font-size:12px}
+ nav b{width:26px;height:26px;font-size:12px}
+}
+@media(max-width:590px){.controls{width:100%;justify-content:space-between}.logo{width:100%}.chip{margin-left:auto}}
+@media(max-width:380px){.stack{scale:.9}.file small{display:none}.pair b{font-size:13px}.pair span{font-size:12px}.box{padding-inline:10px}.modes button{padding-inline:9px}}
+@media(prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+</style>
+</head>
+<body>
+<svg width="0" height="0" style="position:absolute;width:0;height:0" aria-hidden="true"><defs>
+ <symbol id="arrow" viewBox="0 0 24 24"><path d="M4 12h16m-7-7 7 7-7 7"/></symbol>
+ <symbol id="shield" viewBox="0 0 24 24"><path d="M12 3 4 6v6q1 6 8 10 7-4 8-10V6zM8 12l3 3 5-6"/></symbol>
+ <symbol id="cloud" viewBox="0 0 24 24"><path d="M6 19a5 5 0 0 1-1-9.9 7 7 0 0 1 13.6.8A4.6 4.6 0 0 1 18 19Z"/></symbol>
+ <symbol id="file" viewBox="0 0 24 24"><path d="M5 2h9l5 5v15H5zM14 2v6h5M9 13h6m-6 4h5"/></symbol>
+</defs></svg>
+<header>
+  <div class="logo"><span class="mark"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="6" y="3" width="15" height="15" rx="3"/><path d="m6 14 4-4 4 4 2-2 5 5M3 7v12a2 2 0 0 0 2 2h12"/><circle cx="16.5" cy="7.5" r="1.2"/></svg></span>PhotoDetox<span class="chip">离线预演</span></div>
+  <div class="row controls"><div class="modes" role="group" aria-label="切换预演方式"><button id="gui" aria-pressed="true">浏览器预演</button><button id="cli" aria-pressed="false">旧版终端</button></div>
+    <button id="play" aria-pressed="false"></button></div>
+</header>
+<main>
+  <div class="frame">
+    <div class="windowbar">
+      <div class="traffic" aria-hidden="true"><i></i><i></i><i></i></div><span id="windowName">photodetox</span>
+      <button id="back" hidden><svg viewBox="0 0 24 24" aria-hidden="true"><path d="m15 5-7 7 7 7"/></svg>上一步</button>
+    </div>
+    <div aria-live="polite" aria-atomic="false">
+      <section class="stage" id="folder">
+        <h1>从源码包开始</h1><p>解压后，双击文件夹里的 Start.command。</p>
+        <div class="folder">
+          <div class="file"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M2 5a2 2 0 0 1 2-2h5l3 3h8a2 2 0 0 1 2 2v11a2 2 0 0 1-2 2H4a2 2 0 0 1-2-2z"/></svg>demo<small>文件夹</small></div>
+          <div class="file"><svg aria-hidden="true"><use href="#file"/></svg>README.md<small>使用说明</small></div>
+          <button class="file selected" data-next><span class="shell" aria-hidden="true">›_</span>Start.command<small>启动程序</small></button>
+          <div class="file"><svg aria-hidden="true"><use href="#file"/></svg>photodetox.py<small>源代码</small></div>
+        </div>
+        <button class="action" data-next>预演启动<svg aria-hidden="true"><use href="#arrow"/></svg></button>
+        <div class="hint">只演示操作，不运行脚本或连接 iCloud。</div>
+      </section>
+      <section class="stage" id="connect" hidden>
+        <div class="stack" aria-hidden="true"><img src="previews/P00001.jpg" alt=""><img src="previews/P00004.jpg" alt=""><img src="previews/P00007.jpg" alt=""><span class="cloud"><svg><use href="#cloud"/></svg></span></div>
+        <h1>整理你的 iCloud 照片</h1>
+        <p>找出相似照片、连拍和截图，留下你喜欢的。</p>
+        <button class="action" data-next>连接 iCloud<svg aria-hidden="true"><use href="#arrow"/></svg></button>
+        <div class="hint"><svg aria-hidden="true"><use href="#shield"/></svg>在 Mac 上分析，不会自动删除照片</div>
+      </section>
+      <section class="stage" id="login" hidden>
+        <div class="stamp"><svg aria-hidden="true"><use href="#cloud"/></svg></div>
+        <h1>登录 iCloud</h1>
+        <p>这里只用模拟账户。真实登录使用非官方接口，自动访问可能违反 iCloud 条款并导致账户受限。</p>
+        <div class="box"><div class="pair"><span>Apple 账户</span><b>demo@example.com</b></div><div class="pair"><span>密码</span><b class="mask" aria-label="示例密码已隐藏">••••••••</b></div></div>
+        <div class="pair"><span>扫描范围</span><b>最近 1 个月</b></div>
+        <button class="action" data-next>使用演示账户<svg aria-hidden="true"><use href="#arrow"/></svg></button>
+      </section>
+      <section class="stage" id="verify" hidden>
+        <div class="stamp"><svg aria-hidden="true" viewBox="0 0 24 24"><rect x="5.5" y="2" width="13" height="20" rx="3"/><path d="M11 18.5h2M9 10l2 2 4-4"/></svg></div>
+        <h1>双重认证</h1><p>登录时如需验证，请在受信任的设备上查看验证码。</p>
+        <div class="code" aria-label="六位示例验证码"><span>•</span><span>•</span><span>•</span><span>•</span><span>•</span><span>•</span></div>
+        <button class="action" data-next>模拟验证<svg aria-hidden="true"><use href="#arrow"/></svg></button>
+        <div class="hint">预演不会发送验证码</div>
+      </section>
+      <section class="stage" id="scan" hidden>
+        <div class="shelf" aria-hidden="true"><img src="previews/P00008.jpg" alt=""><img src="previews/P00007.jpg" alt=""><img src="previews/P00005.jpg" alt=""><img src="previews/P00004.jpg" alt=""><img src="previews/P00003.jpg" alt=""></div>
+        <h1>正在扫描 iCloud 照片</h1><p>仅整理已同步到 iCloud 的照片。</p>
+        <div class="scan" aria-live="off">已扫描<strong id="count">0</strong> / 100 张<div class="track"><div id="bar"></div></div></div>
+        <div class="hint">模拟图库 · 扫描完成后自动显示结果</div>
+      </section>
+      <section class="stage" id="result" hidden>
+        <div class="finish"><svg aria-hidden="true" viewBox="0 0 24 24"><path d="m5 12 5 5 9-10"/></svg></div>
+        <h1>筛出 <strong>11</strong> 张待整理</h1><p>共扫描 100 张照片，找到 3 组相似照片和 2 张截图。</p>
+        <a class="action" href="index.html">开始选片<svg aria-hidden="true"><use href="#arrow"/></svg></a>
+        <div class="hint">进入模拟相册，不会修改你的照片</div>
+      </section>
+      <section class="stage" id="term" hidden>
+        <div class="console"></div>
+        <div class="foot"><p id="tip"></p><button class="action" id="next"></button><a class="action" id="review" href="index.html" hidden>开始选片<svg aria-hidden="true"><use href="#arrow"/></svg></a></div>
+      </section>
+    </div>
+  </div>
+  <nav aria-label="预演步骤"></nav>
+</main>
+<script nonce="UERfTG9jYWxEZW1v">
+'use strict';
+const byId=id=>document.getElementById(id);
+const ids=['folder','connect','login','verify','scan','result'],labels=['源码包','启动','登录','验证','扫描','选片'];
+const nav=document.querySelector('nav'),play=byId('play'),consoleView=document.querySelector('.console');
+const forward='<svg aria-hidden="true"><use href="#arrow"/></svg>';
+const reduced=matchMedia('(prefers-reduced-motion: reduce)').matches;
+let step=0,terminal=false,part=0,playing=false,paused=false,elapsed=0,stamp=0,frame=0;
+const playIcon='<svg viewBox="0 0 20 20" aria-hidden="true"><path d="M5 3q0-2 2-1l11 7q2 1 0 2L7 18q-2 1-2-1z"/></svg>';
+const pauseIcon='<svg viewBox="0 0 20 20" aria-hidden="true"><path d="M4 3h4v14H4zM12 3h4v14h-4z"/></svg>';
+const stepButtons=labels.map((label,i)=>{
+  if(i)nav.append(document.createElement('i'));
+  const btn=document.createElement('button');
+  btn.innerHTML='<b>'+(i+1)+'</b>'+label;
+  btn.onclick=()=>go(i);
+  nav.append(btn);
+  return btn
+});
+function setPlay(){
+  const run=playing||(step===4&&!paused);
+  play.innerHTML=(run?pauseIcon:playIcon)+(run?'暂停':paused?'继续播放':step===5?'重新播放':'自动播放');
+  play.setAttribute('aria-pressed',String(run));
+}
+function cliScene(){
+  const base='PhotoDetox  /  iCloud 照片\n<span class="note">… 已省略安装日志 …</span>\n';
+  const summary=base+'pyicloud 使用非官方接口。自动访问可能违反 iCloud 服务条款，账户访问可能受限。\n扫描不会删除照片，确认清理后会同步删除。\n';
+  const stages=[
+   [base,'第一次启动会先准备运行环境。这里省略了安装过程。','查看登录'],
+   [summary+'Apple 账户\n&gt; <span class="entry">demo@example.com</span>','旧版在终端输入 Apple 账户，按回车继续。','下一步'],
+   [summary+'Apple 账户\nApple 密码（圆点显示）\n&gt; <span class="entry">••••••••</span>','密码会显示为圆点。这里只使用示例，不接受输入。','下一步'],
+   [summary+'Apple 账户\nApple 密码（圆点显示）\nApple 验证码\n&gt; <span class="entry">••••••</span>','如需双重认证，会再提示输入验证码。','模拟验证']
+  ];
+  const lines=stages[3][0].split('&gt;')[0];
+  stages.push([lines,'真实程序每读完 100 张显示一次数量。预演已加速。','']);
+  stages.push([lines+'已读取 100 张\n3 组，2 张截图，0 张未读取\n<span class="note">…/PhotoDetox-示例/index.html</span>','扫描完成后，程序会在浏览器中打开核对单。','']);
+  const [html,tip,action]=stages[step===1?0:step===2?1+part:step];
+  consoleView.innerHTML=html+(step<5?'<span class="cursor"></span>':'');
+  byId('tip').textContent=tip;
+  byId('next').hidden=!action;byId('next').innerHTML=action+forward;
+  byId('review').hidden=step!==5;
+}
+function draw(){
+  const asCLI=terminal&&step>0;
+  for(const name of [...ids,'term'])byId(name).hidden=name!==(asCLI?'term':ids[step]);
+  byId('windowName').textContent=!step?'photodetox':asCLI?'终端 · 预演':'PhotoDetox';
+  byId('back').hidden=!step;
+  byId('gui').setAttribute('aria-pressed',String(!terminal));
+  byId('cli').setAttribute('aria-pressed',String(terminal));
+  stepButtons.forEach((b,i)=>{
+    b.classList.toggle('past',i<step);
+    if(i===step)b.setAttribute('aria-current','step');else b.removeAttribute('aria-current');
+  });
+  if(asCLI)cliScene();
+  const visible=byId(asCLI?'term':ids[step]);
+  visible.classList.remove('enter');void visible.offsetWidth;
+  if(!asCLI)visible.classList.add('enter');
+  if(step===4)scanTick(0);
+  setPlay();
+}
+function scanTick(t){
+  const value=Math.min(100,Math.floor(100*t/4300));
+  byId('count').textContent=String(value);
+  byId('bar').style.width=value+'%';
+  document.querySelector('.shelf').style.setProperty('--sweep',(reduced?50:value)+'%');
+  if(terminal&&value===100&&!consoleView.textContent.includes('已读取'))consoleView.innerHTML=consoleView.innerHTML.split('<span class="cursor"')[0]+'已读取 100 张';
+}
+function animate(now){
+  if(paused)return;
+  elapsed+=Math.max(0,Math.min(now-stamp,120));stamp=now;
+  if(step===4)scanTick(elapsed);
+  if(elapsed>=[3000,3100,terminal?2350:3100,2900,4900][step]){
+    advance(playing);
+    return
+  }
+  frame=requestAnimationFrame(animate);
+}
+function begin(){
+  cancelAnimationFrame(frame);
+  if((playing||step===4)&&!paused&&step<5){stamp=performance.now();frame=requestAnimationFrame(animate)}
+  setPlay()
+}
+function go(index,auto=false,password=0){
+  step=Math.min(5,Math.max(0,index));part=password;elapsed=0;paused=false;
+  playing=step<5&&auto;draw();begin()
+}
+function advance(auto=false){
+  if(terminal&&step===2&&!part)go(2,auto,1);else go(step+1,auto)
+}
+function previous(){
+  if(terminal&&step===2&&part)go(2);
+  else go(step-1,false,Number(terminal&&step===3))
+}
+byId('back').onclick=previous;
+byId('gui').onclick=()=>{if(terminal){terminal=false;go(step)}};
+byId('cli').onclick=()=>{if(!terminal){terminal=true;go(step)}};
+document.querySelectorAll('[data-next],#next').forEach(b=>b.onclick=ev=>{if(ev.detail<2)advance()});
+play.onclick=()=>{
+  if(step===5){go(0,true);return}
+  if(playing||(step===4&&!paused)){playing=false;paused=true}
+  else{paused=false;playing=true}
+  begin()
+};
+document.addEventListener('keydown',ev=>{
+  if(ev.altKey||ev.metaKey||ev.ctrlKey||ev.repeat)return;
+  if(ev.key==='ArrowLeft'&&step>0){ev.preventDefault();previous()}
+  if(ev.key==='ArrowRight'&&step<5){ev.preventDefault();advance()}
+});
+const start=location.hash.slice(1).split('-');
+terminal=start[0]==='terminal';
+go(Math.max(0,ids.indexOf(start.at(-1))),start.includes('play'));
+</script>
+</body></html>
